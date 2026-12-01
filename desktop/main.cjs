@@ -29,8 +29,8 @@ async function audioInputs(plan,temp) {
     const input=args.length/2+1,offset=at-clip.start,source=clip.sourceIn+offset,file=path.join(temp,`audio-${input}.bin`);await fs.writeFile(file,dataBuffer(asset.data));args.push('-i',file);
     const keys=Array.isArray(clip.volumeKeys)?[...clip.volumeKeys].sort((a,b)=>a.time-b.time):[];if(keys.length>10000||keys.some(k=>!Number.isFinite(k.time)||!Number.isFinite(k.value)||k.value<0))throw new Error('Invalid audio volume automation.');
     let automation=keys.length?String(keys.at(-1).value):'1';for(let i=keys.length-2;i>=0;i--){const a=keys[i],b=keys[i+1];if(b.time<=a.time)continue;automation=`if(lt(t+${offset},${b.time}),${a.value}+(${b.value-a.value})*(t+${offset}-${a.time})/${b.time-a.time},${automation})`;}if(keys.length)automation=`if(lt(t+${offset},${keys[0].time}),${keys[0].value},${automation})`;
-    const fadeIn=clip.fadeIn?`min(1,max(0,(t+${offset})/${clip.fadeIn}))`:'1',fadeOut=clip.fadeOut?`min(1,max(0,(${clip.duration}-(t+${offset}))/${clip.fadeOut}))`:'1',delay=Math.round((at-plan.start)*48000);
-    filters.push(`[${input}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=start=${source}:duration=${end-at},asetpts=PTS-STARTPTS,volume='${clip.volume}*(${automation})*(${fadeIn})*(${fadeOut})':eval=frame,adelay=${delay}S:all=1[a${input}]`);
+    const fadeIn=clip.fadeIn?`min(1,max(0,(t+${offset})/${clip.fadeIn}))`:'1',fadeOut=clip.fadeOut?`min(1,max(0,(${clip.duration}-(t+${offset}))/${clip.fadeOut}))`:'1',delay=Math.round((at-plan.start)*48000),volume=keys.length?`(${automation})`:String(clip.volume);
+    filters.push(`[${input}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=start=${source}:duration=${end-at},asetpts=PTS-STARTPTS,volume='${volume}*(${fadeIn})*(${fadeOut})':eval=frame,adelay=${delay}S:all=1[a${input}]`);
   }
   const count=args.length/2;if(count){filters.push(Array.from({length:count},(_,i)=>`[a${i+1}]`).join('')+`amix=inputs=${count}:normalize=0,alimiter=limit=0.99:level=false:latency=true,apad,atrim=duration=${plan.end-plan.start}[mix]`);await fs.writeFile(path.join(temp,'audio-filter.txt'),filters.join(';\n'));}
   return {args,filters};

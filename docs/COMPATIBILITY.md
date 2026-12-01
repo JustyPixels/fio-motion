@@ -4,11 +4,11 @@
 
 PNG, JPEG, WebP and 8-bit RGB PSD are supported. Convert PSD artwork to sRGB before importing; embedded profiles are not converted. Maximum individual artwork dimension is 8192 pixels. PSD import is capped at 600 layers and 512 MB decoded raster data.
 
-PSD decoding uses ag-psd. Supported raster layers retain names, duplicate-name identities, folder relationships, offsets, visibility, opacity, clipping, and normal, multiply, screen, overlay, darken and lighten blends. Folder compositing applies opacity to the combined content. Pass-through folders are passed through when fully opaque. Raster layer masks retain their position and outside color.
+PSD decoding uses ag-psd. Supported raster layers retain names, duplicate-name identities, folder relationships, collapsed states, offsets, visibility, opacity, clipping, and normal, multiply, screen, overlay, darken and lighten blends. Photoshop bottom-to-top stacking is converted to the editor's front-to-back order. Sidebar trees and group dragging preserve complete hierarchies. Folder compositing applies opacity to the combined content. Pass-through folders are passed through when fully opaque. Raster layer masks retain their position and outside color.
 
 Text and smart objects use their stored raster appearance. Adjustments, editable effects, smart filters, vector masks, unsupported blends, absent raster data, and folder masks require preparation in Photoshop. The import report names affected layers; the document is never silently flattened. Apply folder masks to the child raster layers before import. Rasterize effects and vector masks, save raster previews, and choose supported blending. Pixel-perfect equivalence with every Photoshop PSD is not claimed.
 
-Artwork replacement accepts dimension-compatible PNG, JPEG and WebP per layer. PSD replacement maps raster layers by folder path, name and duplicate-layer order, validates every dimension before applying changes, and preserves rigs and animation. Keep layer names, folders, duplicate order and raster bounds compatible. Manual swaps require matching dimensions.
+Artwork replacement accepts dimension-compatible PNG, JPEG and WebP per layer. PSD replacement uses stable PSD source IDs when available, with folder path, name and top-down duplicate-layer order as fallback. It validates every dimension before applying changes and preserves rigs and animation. Keep layer names, folders, duplicate order and raster bounds compatible. Manual swaps require matching dimensions.
 
 ## Projects and rendering
 

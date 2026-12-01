@@ -3,10 +3,10 @@ import { t, tr } from '../i18n';
 import { layerMatrix } from '../transforms';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { Maximize2, Minus, Plus, ScanLine, Layers, Move, MousePointer2, Pin, Bone, Paintbrush } from 'lucide-react';
-import { type Project, type EvaluatedScene, type Point, type PinKind, type Bone as BoneType, type Mesh } from '../model';
+import { type Project, type EvaluatedScene, type Point, type PinKind, type Mesh } from '../model';
 import { Engine } from '../engine';
 import { Renderer, applyMatrix, cameraMatrix, multiply, inverseMatrix } from '../renderer';
-import { evaluateControls, sampleTrack } from '../animation';
+import { sampleTrack } from '../animation';
 import { bonePoses } from '../rigging';
 export type Tool = 'select'|'translate'|PinKind|'bone'|'weight'|'connect';
 type Props={project:Project;sceneId:string;time:number;engine:Engine;selectedLayer:string;selectedPin:string;selectedBone:string;tool:Tool;meshVisible:boolean;onion:boolean;preview:number;onSelectPin:(id:string)=>void;onSelectBone:(id:string)=>void;onSelectLayer:(id:string)=>void;onCreatePin:(point:Point)=>void;onCreateBone:(start:Point,end:Point)=>void;onDrag:(kind:'pin'|'layer'|'bone'|'weight'|'path'|'transform',id:string,value:any,done:boolean)=>void;onError:(message:string)=>void;playing:boolean;selectedLayers?:string[];onSelectPart?:(id:string)=>void;onConnectTarget?:(target:import('../model').LayerAttachment)=>void;}

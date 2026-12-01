@@ -13,9 +13,9 @@ On the welcome screen choose **Learn with the example** for a prepared pin anima
 1. Choose **New project**. Set dimensions and frame rate; 1920×1080 at 24 fps is a useful starting point.
 2. Open **Rig** and choose **Import artwork**. Import transparent PNG pieces or a supported layered PSD.
 3. Give the pieces clear names, such as Body, Head, Left arm, Right arm and Tail. Keep movable parts on separate layers.
-4. Arrange artwork on the canvas. The Layers tree controls drawing order; front pieces sit above pieces behind them.
+4. Arrange artwork on the canvas. The Layers tree is front-to-back: front pieces sit above pieces behind them. Drop onto a folder to move a complete group into it, or onto another layer to place the dragged subtree before that layer.
 
-PNG, JPEG and WebP are supported. PSD import begins with 8-bit RGB documents and reports unsupported Photoshop features. See the [compatibility notes](https://github.com/JustyPixels/fio-motion/blob/main/docs/COMPATIBILITY.md).
+PNG, JPEG and WebP are supported. PSD import begins with 8-bit RGB documents, preserves stacking, nested folders and collapsed folder states, and reports unsupported Photoshop features. See the [compatibility notes](https://github.com/JustyPixels/fio-motion/blob/main/docs/COMPATIBILITY.md).
 
 ## 3. Connect the character
 

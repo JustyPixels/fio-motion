@@ -4,14 +4,14 @@ import { resolveShot } from './animation';
 import { Engine } from './engine';
 import { Renderer } from './renderer';
 import { download } from './desktop';
-import { AudioEngine } from './audio';
 import {frameCacheKey} from './frame-cache';
 export class Exporter {
   cancelled=new Set<string>();
   async cancel(id:string){this.cancelled.add(id);await window.puppet?.exportCancel(id);}
-  async run(project:Project,sceneId:string,job:ExportJob,update:(job:ExportJob)=>void,audio:AudioEngine){
-    const snapshot=project,engine=new Engine(),canvas=document.createElement('canvas'),renderer=new Renderer(canvas),fps=project.fps.numerator/project.fps.denominator,frames=Math.max(1,Math.ceil((job.end-job.start)*fps)),archive:Record<string,Uint8Array>={},frameCache=new Map<string,ArrayBuffer>();let started=false;
+  async run(project:Project,sceneId:string,job:ExportJob,update:(job:ExportJob)=>void){
+    const snapshot=project;let engine:Engine|undefined,renderer:Renderer|undefined,started=false;
     try {
+      const canvas=document.createElement('canvas');engine=new Engine();renderer=new Renderer(canvas);const fps=project.fps.numerator/project.fps.denominator,frames=Math.max(1,Math.ceil((job.end-job.start)*fps)),archive:Record<string,Uint8Array>={},frameCache=new Map<string,ArrayBuffer>();
       if(!window.puppet&&job.format==='mp4')throw new Error('MP4 export is available in the desktop app. Use a PNG sequence in the browser preview.');
       if(!window.puppet&&frames*job.width*job.height>250_000_000)throw new Error('This browser export is too large. Open the desktop app for streamed exports.');
       update({...job,status:'rendering',progress:0});
@@ -36,6 +36,6 @@ export class Exporter {
       }
       const output=window.puppet?await window.puppet.exportFinish(job.id):undefined;if(!window.puppet)download(new Blob([zipSync(archive,{level:0})]),`${job.name}-frames.zip`);update({...job,status:'done',progress:1,output});
     }catch(error){await window.puppet?.exportCancel(job.id).catch(()=>{});update({...job,status:this.cancelled.has(job.id)?'cancelled':'failed',error:error instanceof Error?error.message:String(error)});}
-    finally{renderer.dispose();engine.dispose();this.cancelled.delete(job.id);}
+    finally{renderer?.dispose();engine?.dispose();this.cancelled.delete(job.id);}
   }
 }

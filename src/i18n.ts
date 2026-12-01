@@ -1,9 +1,7 @@
 import messages from './locales.generated.json';
-import { helpRows } from './i18n-help';
-import { extraRows } from './i18n-extra';
 import type { Locale } from './preferences';
 import { readPreferences } from './preferences';
-const rows=`
+export const rows=`
 Rig|Rig|Rig|Rig|Rig|リグ|绑定
 Animate|Animar|Animar|Animer|Animieren|アニメーション|动画
 Assemble|Montar|Montar|Assembler|Zusammenstellen|構成|合成

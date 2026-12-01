@@ -11,10 +11,11 @@ npm start
 
 If your npm settings blocked Electron's installation script, run `node node_modules/electron/install.js` before starting.
 
-`npm run build` builds the editor. The repository includes `public/engine/puppet_engine.wasm`, used by the deformation worker. To rebuild it, install Rust and its WebAssembly target:
+`npm run build` builds the editor. The repository includes `public/engine/puppet_engine.wasm`, used by the deformation worker. To rebuild it, install the Visual Studio C++ build tools, the MSVC Rust toolchain and its WebAssembly target:
 
 ```powershell
-rustup target add wasm32-unknown-unknown
+rustup toolchain install stable-x86_64-pc-windows-msvc
+rustup target add wasm32-unknown-unknown --toolchain stable-x86_64-pc-windows-msvc
 npm run build:wasm
 ```
 

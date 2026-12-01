@@ -1,4 +1,4 @@
-import { type Asset, type ImportReport, type Mesh, type Pin, type Rig, type Bone, id, makeLayer } from './model';
+import { type Asset, type ImportReport, type Mesh, type Pin, type Rig, id, makeLayer } from './model';
 import { autoWeights, bonePoses } from './rigging';
 import { readPsd, getLayerImageData, getLayerMaskImageData, initializeCanvas } from 'ag-psd';
 initializeCanvas((width, height) => new OffscreenCanvas(width, height) as any, (width, height) => new ImageData(width, height));
@@ -55,7 +55,7 @@ async function importPsd(buffer: ArrayBuffer, name: string): Promise<ImportRepor
       const supported = ['normal','multiply','screen','overlay','darken','lighten','pass through'];
       if (supported.includes(source.blendMode || 'normal')) layer.blend = source.blendMode === 'pass through' ? 'normal' : source.blendMode || 'normal'; else report.issues.push({ layer: layer.name, severity: 'warning', message: `The ${source.blendMode} blend mode is unavailable. Rasterize its appearance in Photoshop or choose a supported blend.` });
       if (source.effects || source.adjustment || source.vectorMask || source.vectorStroke || source.filterEffects) report.issues.push({ layer: layer.name, severity: 'warning', message: 'Photoshop effects, adjustments, vector masks, and smart filters need rasterizing in Photoshop. Stored layer pixels are imported where available.' });
-      if (source.children) { layer.passThrough = source.blendMode === 'pass through'; if(source.mask && !source.mask.disabled) report.issues.push({layer:layer.name,severity:'warning',message:'Folder masks need applying to the artwork layers in Photoshop before import.'}); report.layers.push(layer); await visit(source.children, layer.id); continue; }
+      if (source.children) { layer.passThrough = source.blendMode === 'pass through'; layer.collapsed = source.opened === false; if(source.mask && !source.mask.disabled) report.issues.push({layer:layer.name,severity:'warning',message:'Folder masks need applying to the artwork layers in Photoshop before import.'}); report.layers.push(layer); await visit(source.children, layer.id); continue; }
       const width = (source.right ?? 0) - (source.left ?? 0), height = (source.bottom ?? 0) - (source.top ?? 0);
       if (width < 1 || height < 1) { report.layers.push(layer); report.issues.push({ layer: layer.name, severity: 'warning', message: 'This layer has no raster pixels. It is retained as an empty layer.' }); continue; }
       if (width > 8192 || height > 8192 || (budget += width * height * 4) > 512 * 1024 * 1024) throw new Error('Decoded artwork exceeds the 512 MB import budget. Crop or split this PSD.');

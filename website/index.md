@@ -16,6 +16,10 @@ __MARKDOWN_DOWNLOADS__
 
 The [download manifest](https://justypixels.github.io/fio-motion/downloads.json) includes each asset's SHA256 checksum. Compare downloads against the supplied checksums. The installer installs the app; the portable executable can be run without installation. The support archive contains examples and documentation. All features are unlocked in the current candidate.
 
+## New in RC 3
+
+PSD imports now preserve front-to-back stacking, nested folders and collapsed folder states. The sidebar keeps hierarchy intact when groups are moved, and duplicate-name artwork replacement uses stable PSD source IDs when available. This candidate also adds unsaved-work protection for recent projects, consistent volume automation, repeatable motion imports, stronger validation and export failure recovery.
+
 ## Rig, Animate and Assemble
 
 **Rig:** Import artwork as separate layers. Connect pieces to layers, pins or bones, or use the humanoid assistant. Shared skeletons support whole and segmented limbs. Connections stay separate from drawing order.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { applyHumanoid, initialHumanoid, roles, type Joint, type HumanoidDraft } from '../characters';
+import { applyHumanoid, initialHumanoid, roles, type Joint } from '../characters';
 import { type Project, type Scene, type Rig, id } from '../model';
 import { Engine } from '../engine';
 import { Renderer } from '../renderer';

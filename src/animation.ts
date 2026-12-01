@@ -79,10 +79,10 @@ export function evaluateControls(project: Project, source: Scene, time: number):
   return { scene, rigs };
 }
 export function sequenceDuration(project: Project) { return Math.max(1, ...project.sequence.shots.map(s => s.start + s.duration), ...project.sequence.audio.map(a => a.start + a.duration)); }
-export function resolveShot(project: Project, time: number) { const shot = [...project.sequence.shots].reverse().find(s => time >= s.start && time < s.start + s.duration); return shot && { scene: project.scenes.find(s => s.id === shot.sceneId)!, time: shot.sourceIn + time - shot.start }; }
+export function resolveShot(project: Project, time: number) { const shot = [...project.sequence.shots].reverse().find(s => time >= s.start && time < s.start + s.duration); if (!shot) return undefined; const scene = project.scenes.find(s => s.id === shot.sceneId); return scene && { scene, time: shot.sourceIn + time - shot.start }; }
 export function audioGain(clip: Project['sequence']['audio'][number], time: number) {
   const t = time - clip.start; if (t < 0 || t >= clip.duration) return 0;
   let volume = clip.volume;
-  if (clip.volumeKeys.length) volume *= sampleTrack({ id: '', targetId: '', property: '', keys: clip.volumeKeys.map((k, i) => ({ id: `${i}`, time: k.time, value: k.value, ease: { mode: 'linear', handles: [0, 0, 1, 1] } })) }, t) as number;
+  if (clip.volumeKeys.length) volume = sampleTrack({ id: '', targetId: '', property: '', keys: clip.volumeKeys.map((k, i) => ({ id: `${i}`, time: k.time, value: k.value, ease: { mode: 'linear', handles: [0, 0, 1, 1] } })) }, t) as number;
   return volume * (clip.fadeIn > 0 ? clamp(t / clip.fadeIn) : 1) * (clip.fadeOut > 0 ? clamp((clip.duration - t) / clip.fadeOut) : 1);
 }

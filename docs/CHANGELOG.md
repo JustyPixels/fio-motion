@@ -1,5 +1,14 @@
 # Changes
 
+## 1.0.0-rc.3 — 2026-12-01
+
+- Preserve PSD stacking, folder hierarchy and collapsed state; make sidebar trees and group dragging hierarchy-aware.
+- Keep shared and duplicate-name PSD artwork intact during replacement, including obsolete mask removal.
+- Protect unsaved projects, correct audio automation, allow repeated motion imports and recover cleanly from export initialization failures.
+- Strengthen project validation and make generated locales byte-stable.
+- Build the engine with the MSVC Rust toolchain, update Electron/Vite/electron-builder and clear reported dependency vulnerabilities.
+- Verify nested PSD pixels and hierarchy in the native app, MP4/PNG export, Rust checks and Windows installer/portable packaging.
+
 ## 1.0.0-rc.2 — 2026-10-06
 
 - Use the website's purple puppet icon in the editor, welcome screen, loading screen and app window.
