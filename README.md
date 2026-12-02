@@ -13,7 +13,7 @@ Free, fully unlocked and no account needed. The original code is [MIT-licensed](
 
 [Download the installer or portable build](https://github.com/JustyPixels/fio-motion/releases), or [watch the studio tour](https://justypixels.github.io/fio-motion/#demo). The support archive includes example characters and offline guides.
 
-The current build is **1.0.0-rc.3**, an unsigned release candidate for testing. Windows may display a trust warning. Read the [release notes](docs/RELEASE-NOTES.md) for measurements, known limitations and checks still pending.
+The current build is **1.0.0**, an unsigned stable release. Windows may display a trust warning. Read the [release notes](docs/RELEASE-NOTES.md) for measurements and known limitations.
 
 ## Inside the studio
 
@@ -22,6 +22,14 @@ The current build is **1.0.0-rc.3**, an unsigned release candidate for testing. 
 - **Assemble:** arrange shots, add WAV/MP3 audio and camera moves, then export MP4 or transparent PNG sequences.
 
 The canvas keeps your project's aspect ratio. The interface supports Brazilian Portuguese, English, Spanish, French, German, Japanese and Simplified Chinese. Existing supported `.puppet` projects remain readable.
+
+## Learn your way around
+
+The studio opens a **What’s new** dialog after an update. **Help → Studio tour** highlights the unified mode navigation, resource panel, canvas, Inspector, Timeline and export. The beginner guide and three-step Humanoid assistant are available from the same Help area.
+
+## Support the creator
+
+Fio Motion is free and fully unlocked. If it helps your work, you can [support JustyPixels on Ko-fi](https://ko-fi.com/justypixels). The small **Support** link in the app footer opens the same page without adding tracking or analytics.
 
 ## Run from source
 

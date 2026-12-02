@@ -4,6 +4,8 @@
 
 Start with **Learn with the example**, or choose **New project** and a 16:9, 4:3, 1:1, 9:16 or custom canvas. The viewer keeps the project proportions as you resize the window.
 
+After an update, **What’s new** explains the latest changes once. Open **Help → Studio tour** anytime for an interactive tour of the unified mode navigation, resource panel, canvas, Inspector, Timeline and export. The five-step beginner guide remains separate. A small **Support** link in the footer opens JustyPixels on Ko-fi.
+
 
 
 1. Import artwork in **Rig**. Use transparent PNG parts or a prepared layered PSD. Read import compatibility notices.
@@ -16,7 +18,7 @@ Start with **Learn with the example**, or choose **New project** and a 16:9, 4:3
 
 5. Select keys by click, additive selection or a box. Ctrl+C/V copies keys; Ctrl+Shift+C/V copies a pose. Ctrl+D duplicates selected keys or the character. Paste aligns the earliest copied key to the playhead. Alt temporarily bypasses snapping during retiming. Timing curves control speed; spatial handles control the route.
 
-6. Arrange shots and audio in **Assemble**. Open Export and add a shot, range or production to the render queue. MP4 includes sequence audio; PNG supports transparency. The beta and 1.0 candidate have no feature locks.
+6. Arrange shots and audio in **Assemble**. Open Export and add a shot, range or production to the render queue. MP4 includes sequence audio; PNG supports transparency. Fio Motion 1.0 has no feature locks.
 
 
 

@@ -7,7 +7,7 @@ npm run site:build
 npm run site:preview
 ```
 
-Local builds use the checked-in `release.json` snapshot and work offline. `node website/build.mjs` fetches release metadata, preferring the latest stable release and otherwise the newest published candidate. Missing assets, missing digests or failed requests fail the build before deployment. Update the snapshot after publishing a new candidate if you need a current offline preview.
+Local builds use the checked-in `release.json` snapshot and work offline. `node website/build.mjs` fetches release metadata, preferring the latest stable release and otherwise the newest published candidate. Missing assets, missing digests or failed requests fail the build before deployment. Update the snapshot after publishing a new release if you need a current offline preview.
 
 Only `website/dist` is deployed. The desktop editor and installers use their existing build process. GitHub Actions publishes on website changes, published releases and manual runs. Pages must use **GitHub Actions** as its publishing source.
 

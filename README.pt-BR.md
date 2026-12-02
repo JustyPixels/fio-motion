@@ -12,7 +12,7 @@ O Fio Motion funciona offline e tem todos os recursos desbloqueados. Não precis
 
 [Baixe o instalador ou a versão portátil](https://github.com/JustyPixels/fio-motion/releases). O arquivo `support.zip` inclui personagens de exemplo, guias e notas de compatibilidade.
 
-A versão atual é **1.0.0-rc.3**, uma candidata para testes. Os executáveis ainda não têm assinatura digital, então o Windows pode exibir um aviso ao abrir. Os testes pendentes e as limitações estão nas [notas da versão](docs/RELEASE-NOTES.md).
+A versão atual é **1.0.0**, uma versão estável sem assinatura digital. O Windows pode exibir um aviso ao abrir. As limitações conhecidas estão nas [notas da versão](docs/RELEASE-NOTES.md).
 
 ## Como funciona
 
@@ -23,6 +23,14 @@ A versão atual é **1.0.0-rc.3**, uma candidata para testes. Os executáveis ai
 O visualizador mantém a proporção do projeto, inclusive 16:9, 4:3, 1:1 e 9:16. A interface está disponível em português brasileiro, inglês, espanhol, francês, alemão, japonês e chinês simplificado.
 
 Para começar, abra o exemplo da raposa na tela inicial ou siga o [guia rápido em português](docs/quick-start/pt-BR.md). Os projetos são salvos em `.puppet`; os arquivos das betas anteriores continuam compatíveis.
+
+## Aprenda a navegar
+
+O estúdio abre **Novidades** após uma atualização. Em **Ajuda → Tour do estúdio**, você conhece a navegação unificada, o painel de recursos, a tela, o Inspetor, a Timeline e a exportação. O guia para iniciantes e o assistente humanoide em três etapas ficam na mesma área.
+
+## Apoie o criador
+
+O Fio Motion é gratuito e totalmente desbloqueado. Se ele ajudar seu trabalho, você pode [apoiar JustyPixels no Ko-fi](https://ko-fi.com/justypixels). O pequeno link **Apoie** no rodapé do app abre a mesma página, sem rastreamento ou analytics.
 
 ## Rodar pelo código
 

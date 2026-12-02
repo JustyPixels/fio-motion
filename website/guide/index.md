@@ -8,6 +8,8 @@ Download the Windows 11 x64 installer or portable executable. Check the download
 
 On the welcome screen choose **Learn with the example** for a prepared pin animation. The support archive also includes **Fio character.puppet**, a shared-skeleton example. Keep its matching **.assets** folder beside the project. Save a copy before experimenting.
 
+After an upgrade, **What’s new in 1.0** appears once. Choose **Help → Studio tour** anytime for seven guided steps around the mode navigation, resources, canvas, Inspector, Timeline, Help and Export.
+
 ## 2. Import artwork
 
 1. Choose **New project**. Set dimensions and frame rate; 1920×1080 at 24 fps is a useful starting point.
@@ -47,10 +49,10 @@ Copy keyframes with **Ctrl+C**, move the playhead, then paste with **Ctrl+V**. C
 
 Use **Assemble** to arrange shots and import WAV or MP3 audio. Click **Export**, choose a scene or production range, then select MP4 or a transparent PNG sequence. Add the job to the render queue and wait for completion.
 
-MP4 is convenient for sharing. Transparent PNG sequences preserve alpha for compositing elsewhere. All features, including higher-resolution export, are unlocked in the current candidate.
+MP4 is convenient for sharing. Transparent PNG sequences preserve alpha for compositing elsewhere. All features, including higher-resolution export, are unlocked in Fio Motion 1.0.
 
 Save the .puppet project too. Keep its managed artwork/audio folders together, or use **Collect project** for a portable archive.
 
 ## Help
 
-The [illustrated guide](https://justypixels.github.io/fio-motion/guide/) includes real editor screenshots. Consult [release notes](https://github.com/JustyPixels/fio-motion/releases) for known limitations, and [report reproducible issues](https://github.com/JustyPixels/fio-motion/issues) with the app version and steps to reproduce.
+The [illustrated guide](https://justypixels.github.io/fio-motion/guide/) includes real editor screenshots. Consult [release notes](https://github.com/JustyPixels/fio-motion/releases) for known limitations, and [report reproducible issues](https://github.com/JustyPixels/fio-motion/issues) with the app version and steps to reproduce. If Fio Motion helps your work, you can [support JustyPixels on Ko-fi](https://ko-fi.com/justypixels).

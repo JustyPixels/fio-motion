@@ -24,12 +24,12 @@ Rig controls are evaluated at explicit times, with cached solver preparation. Ex
 
 ## Release status
 
-Windows 11 x64 is the target. Development tests ran on the available Windows host, not on every supported GPU. Packages are unsigned. The requested i5-12400 / GTX 1650 30-fps certification, independent beginner test, and clean-machine installer test remain unverified. The 1.0 candidate is fully unlocked. Licensing entitlements do not change project formats.
+Windows 11 x64 is the target. Development tests ran on the available Windows host, not on every supported GPU. Packages are unsigned. The requested i5-12400 / GTX 1650 30-fps certification, independent beginner test, and clean-machine installer test remain unverified. Fio Motion 1.0 is fully unlocked. Licensing entitlements do not change project formats.
 
 ## Shared characters
 
 The humanoid assistant suggests names without recognizing image content. Whole limbs use automatic skin weights; segmented pieces follow their assigned bone. Hands and feet follow the forearm/shin controls. Place joints carefully, review assignments and test movement before applying. Existing rigged or animated pieces require a copy; cancelling never edits the project.
 
-Instances share their source skeleton and have independent root/control tracks. Piece rigs still support explicit pins, with fixed constraints taking precedence. Disconnecting a weighted piece preserves its solved shape as a frozen local pose, with original artwork UVs. Rebuilding that detached mesh is an explicit rig edit and clears the frozen shape. Shared skeleton structure is managed by the assistant; arbitrary structural edits to its generated bones are not exposed in this candidate. Local bone parenting remains available.
+Instances share their source skeleton and have independent root/control tracks. Piece rigs still support explicit pins, with fixed constraints taking precedence. Disconnecting a weighted piece preserves its solved shape as a frozen local pose, with original artwork UVs. Rebuilding that detached mesh is an explicit rig edit and clears the frozen shape. Shared skeleton structure is managed by the assistant; arbitrary structural edits to its generated bones are not exposed in version 1.0. Local bone parenting remains available.
 
 Critical catalog translations and offline guides are included in seven languages. Independent native-speaker review remains required, and unrecognized diagnostic text falls back to English. Browser pixel-ratio testing does not substitute for clean Windows DPI qualification.

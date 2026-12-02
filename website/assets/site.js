@@ -30,6 +30,39 @@ if (hero && toggle) {
   if (observesVisibility) new IntersectionObserver(entries => {inView=entries[0].isIntersecting;updateMotion();},{threshold:.12}).observe(hero);
   updateButton();
 }
+const workspaceTabs = [...document.querySelectorAll('[data-workspace]')];
+const workspacePanels = [...document.querySelectorAll('[data-panel]')];
+function selectWorkspace(name, moveFocus = false) {
+  for (const tab of workspaceTabs) {
+    const selected = tab.dataset.workspace === name;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    if (selected && moveFocus) tab.focus();
+  }
+  for (const panel of workspacePanels) {
+    const selected = panel.dataset.panel === name;
+    panel.hidden = !selected;
+    panel.classList.toggle('panel-enter', selected && !reduced.matches && !savingData);
+  }
+}
+if (workspaceTabs.length && workspacePanels.length) {
+  const tablist = document.querySelector('.studio-tabs');
+  tablist.hidden = false;
+  selectWorkspace(workspaceTabs[0].dataset.workspace);
+  for (const tab of workspaceTabs) tab.addEventListener('click', () => selectWorkspace(tab.dataset.workspace));
+  tablist.addEventListener('keydown', event => {
+    const current = workspaceTabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    let next;
+    if (event.key === 'ArrowRight') next = (current + 1) % workspaceTabs.length;
+    else if (event.key === 'ArrowLeft') next = (current + workspaceTabs.length - 1) % workspaceTabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = workspaceTabs.length - 1;
+    else return;
+    event.preventDefault();
+    selectWorkspace(workspaceTabs[next].dataset.workspace, true);
+  });
+}
 for (const video of document.querySelectorAll('video:not(#hero-video)')) {
   if (observesVisibility) new IntersectionObserver(entries => {if(!entries[0].isIntersecting)video.pause();},{threshold:.05}).observe(video);
 }

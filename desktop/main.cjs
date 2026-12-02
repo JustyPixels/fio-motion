@@ -44,6 +44,7 @@ function register() {
   handle('preferences:save',p=>preferences.save(p));
   handle('updates:check',manual=>preferences.check(manual===true));
   handle('updates:open',()=>{const url=preferences.releaseURL();if(/^https:\/\/github.com\/[a-z0-9-]+\/[a-z0-9_.-]+\/releases$/i.test(url))return shell.openExternal(url);});
+  handle('support:open',()=>shell.openExternal('https://ko-fi.com/justypixels'));
   handle('project:recent',async file=>{if(!preferences.state.recent.includes(file))throw new Error('Unknown recent project.');const p=await hydrate(file);pendingOpenPath=file;return {project:p,path:file};});
   handle('close:saved',success=>{if(success&&!dirty){closing=true;window.close();}});
   handle('project:dirty', value => { dirty = !!value; });

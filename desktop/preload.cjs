@@ -6,6 +6,7 @@ contextBridge.exposeInMainWorld('puppet', {
   preferencesSave:p=>invoke('preferences:save',p),
   updatesCheck:manual=>invoke('updates:check',!!manual),
   updatesOpen:()=>invoke('updates:open'),
+  supportOpen:()=>invoke('support:open'),
   openRecent:file=>invoke('project:recent',file),
   onSaveRequest:callback=>{const handler=async()=>{let saved=false;try{saved=await callback();}catch{}await invoke('close:saved',saved);};ipcRenderer.on('project:save-request',handler);return ()=>ipcRenderer.removeListener('project:save-request',handler);},
   open: () => invoke('project:open'),

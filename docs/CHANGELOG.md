@@ -1,5 +1,14 @@
 # Changes
 
+## 1.0.0 — 2026-12-02
+
+- Unify Rig, Animate and Assemble in one responsive studio shell with consistent panels, labeled controls and accessible dialogs.
+- Redesign the welcome screen, export, settings, command search, layer tools and Humanoid wizard.
+- Add a first-run What’s new dialog, an interactive navigation tour and updated beginner documentation in seven locales.
+- Add discreet Ko-fi support links in the app, website and README through a narrowly scoped external-link bridge.
+- Refresh the website with an interactive workspace showcase, new native captures and stable download metadata.
+- Publish as the stable 1.0.0 release while preserving historical qualification limitations.
+
 ## 1.0.0-rc.3 — 2026-12-01
 
 - Preserve PSD stacking, folder hierarchy and collapsed state; make sidebar trees and group dragging hierarchy-aware.
