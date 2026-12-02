@@ -1,46 +1,46 @@
 {
-  "version": "1.0.0-rc.3",
-  "tag": "v1.0.0-rc.3",
-  "prerelease": true,
-  "publishedAt": "2026-12-01T04:45:59Z",
-  "url": "https://github.com/JustyPixels/fio-motion/releases/tag/v1.0.0-rc.3",
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "prerelease": false,
+  "publishedAt": "2026-12-02T17:19:12Z",
+  "url": "https://github.com/JustyPixels/fio-motion/releases/tag/v1.0.0",
   "unsigned": true,
   "assets": [
     {
       "id": "installer",
-      "name": "Fio-Motion-1.0.0-rc.3-x64.exe",
+      "name": "Fio-Motion-1.0.0-x64.exe",
       "label": "Windows installer",
       "description": "Install Fio Motion on this computer",
-      "url": "https://github.com/JustyPixels/fio-motion/releases/download/v1.0.0-rc.3/Fio-Motion-1.0.0-rc.3-x64.exe",
-      "bytes": 163974690,
-      "sha256": "b11f9563665dbf889b30199e021c58f51bad37e0da96bc9be0d54e2a9b2b29f3"
+      "url": "https://github.com/JustyPixels/fio-motion/releases/download/v1.0.0/Fio-Motion-1.0.0-x64.exe",
+      "bytes": 163997643,
+      "sha256": "9b51bde9eedb0157145ad15411e50d8d52361113425f1c323be195949b452957"
     },
     {
       "id": "portable",
-      "name": "Fio-Motion-1.0.0-rc.3-x64-portable.exe",
+      "name": "Fio-Motion-1.0.0-x64-portable.exe",
       "label": "Portable version",
       "description": "Run without installing",
-      "url": "https://github.com/JustyPixels/fio-motion/releases/download/v1.0.0-rc.3/Fio-Motion-1.0.0-rc.3-x64-portable.exe",
-      "bytes": 148889466,
-      "sha256": "6ac51313d4014c005ff26391a3bc36a78cfea692482fba2139c40833bc6ed24e"
+      "url": "https://github.com/JustyPixels/fio-motion/releases/download/v1.0.0/Fio-Motion-1.0.0-x64-portable.exe",
+      "bytes": 148905174,
+      "sha256": "6a241ba6fc3813ea1afb342e42f7210078371c8c212e3cec354e7bf332fe9bf9"
     },
     {
       "id": "support",
-      "name": "Fio-Motion-1.0.0-rc.3-support.zip",
+      "name": "Fio-Motion-1.0.0-support.zip",
       "label": "Examples & guides",
       "description": "Sample characters, offline guides and compatibility notes",
-      "url": "https://github.com/JustyPixels/fio-motion/releases/download/v1.0.0-rc.3/Fio-Motion-1.0.0-rc.3-support.zip",
-      "bytes": 433692,
-      "sha256": "8b373beb4c1d82aa613ac463b67307f8d2799d2995ac5d9dadf1340fa6c82d40"
+      "url": "https://github.com/JustyPixels/fio-motion/releases/download/v1.0.0/Fio-Motion-1.0.0-support.zip",
+      "bytes": 435760,
+      "sha256": "124b98b78ddd0f6e2959c0d77691c3a4f291c0a49d0779367c7cada17f0dbdb2"
     },
     {
       "id": "checksums",
-      "name": "SHA256SUMS-1.0.0-rc.3.txt",
+      "name": "SHA256SUMS-1.0.0.txt",
       "label": "SHA256 checksums",
       "description": "Verify the downloaded files",
-      "url": "https://github.com/JustyPixels/fio-motion/releases/download/v1.0.0-rc.3/SHA256SUMS-1.0.0-rc.3.txt",
-      "bytes": 301,
-      "sha256": "88dee8b837012e56879ebfb1a71522c6eb8635cfb64012ad7ad1b14c9f5fa72b"
+      "url": "https://github.com/JustyPixels/fio-motion/releases/download/v1.0.0/SHA256SUMS-1.0.0.txt",
+      "bytes": 386,
+      "sha256": "bbff6a316d4f4fab6745660f607849779b13ba655a9255f80f91bc0f5e5db69a"
     }
   ]
 }
